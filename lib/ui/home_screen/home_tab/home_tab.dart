@@ -1,8 +1,6 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/core/class_model/event_model.dart';
 import 'package:evently_app/core/providers/event_list_provider.dart';
 import 'package:evently_app/core/providers/theme_provider.dart';
-import 'package:evently_app/fire_base_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/util/app_color_light_dark.dart';
 import 'package:evently_app/util/app_icon.dart';

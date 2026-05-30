@@ -7,7 +7,6 @@ class LanguageProvider extends ChangeNotifier{
 
   Future<void> loadLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    // إذا لم يجد لغة محفوظة، سيستخدم 'en' كافتراضية
     appLanguage = prefs.getString('language') ?? 'en';
     notifyListeners();
   }

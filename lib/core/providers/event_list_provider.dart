@@ -14,12 +14,11 @@ class EventListProvider extends ChangeNotifier {
 
   List<String> categoryText(BuildContext context) {
     return eventNameList = [
-      AppLocalizations.of(context)!.categoryAll,
-      AppLocalizations.of(context)!.categorySport,
-      AppLocalizations.of(context)!.categoryBirthday,
-      AppLocalizations.of(context)!.categoryBookClub,
-      AppLocalizations.of(context)!.categoryExhibition,
-      AppLocalizations.of(context)!.categoryMeeting,
+      'All',
+      'Sport',
+      'Birthday',
+      'Exhibition',
+      'Meeting',
     ];
   }
 

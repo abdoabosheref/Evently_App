@@ -14,11 +14,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../core/class_model/my_user.dart';
 import '../../../core/custom_widget/custom_elevated_button.dart';
 import '../../../core/providers/theme_provider.dart';
 import '../../../util/app_routes.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginScreen extends StatefulWidget {
    LoginScreen({super.key});
@@ -202,10 +204,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       appLocalText:AppLocalizations.of(context)!.loginWithGoogle ,
                       onTap:  () {
                         //todo: navigate to Home screen google auth
+                        signInWithGoogle();
 
 
                         }
-
 
                   ),
 
@@ -219,4 +221,23 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+    Future<void> signInWithGoogle() async {
+
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(idToken: googleAuth.idToken);
+      UserCredential userCredential =  await FirebaseAuth.instance.signInWithCredential(credential);
+      final User? firebaseUser = userCredential.user ;
+      if (firebaseUser != null ){
+        MyUser myUser = MyUser(id: firebaseUser.uid,
+            name: firebaseUser.displayName!,
+            email: firebaseUser.email!);
+        await FireBaseUtils.addUserToFireStore(myUser);
+        Provider.of<UserProvider>(context, listen: false).updateUser(myUser);
+        Navigator.pushReplacementNamed(context, AppRoutes.homeScreenRoute);
+
+      }
+
+    }
+
 }
